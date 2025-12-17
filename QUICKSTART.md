@@ -95,20 +95,7 @@ Ensure you've completed:
 
 For detailed deployment instructions, see [SETUP.md](SETUP.md#deployment).
 
-### 🚀 Deployment
 
-When ready to deploy:
-
-```bash
-npm run build
-```
-
-Deploy to Vercel:
-```bash
-npx vercel
-```
-
-Or deploy to any platform that supports Next.js 14.
 
 ### 📝 Environment Variables for Production
 
