@@ -133,6 +133,144 @@ To enable email marketing integration:
 2. Add them to `.env.local`
 3. The waitlist API will automatically sync new signups
 
+## Deployment
+
+### Deploying to Vercel
+
+Thread_Spark is optimized for deployment on Vercel and configured to use the domain `thread-spark.vercel.app`.
+
+#### Option 1: One-Click Deploy
+
+Use the "Deploy with Vercel" button in the [README.md](README.md) to deploy instantly.
+
+#### Option 2: Vercel CLI
+
+1. **Install Vercel CLI globally**
+   ```bash
+   npm i -g vercel
+   ```
+
+2. **Login to Vercel**
+   ```bash
+   vercel login
+   ```
+
+3. **Deploy from your project directory**
+   ```bash
+   cd Thread_Spark
+   vercel
+   ```
+
+4. **Follow the prompts:**
+   - Set up and deploy: Yes
+   - Which scope: Select your account/team
+   - Link to existing project: No
+   - Project name: thread-spark (or your preference)
+   - Directory: ./ (default)
+   - Override settings: No
+
+5. **Add environment variables in Vercel Dashboard**
+   - Go to your project in Vercel
+   - Navigate to Settings → Environment Variables
+   - Add all required variables from `.env.local.example`
+
+#### Option 3: GitHub Integration
+
+1. Push your code to GitHub
+2. Go to [vercel.com](https://vercel.com)
+3. Click "New Project"
+4. Import your GitHub repository
+5. Configure environment variables
+6. Deploy
+
+### Environment Variables for Production
+
+In your Vercel project dashboard (Settings → Environment Variables), add:
+
+```env
+# Required
+NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+SUPABASE_SERVICE_ROLE_KEY=your_service_role_key_here
+
+# Optional (for Beehiiv integration)
+BEEHIIV_API_KEY=your_beehiiv_api_key_here
+BEEHIIV_PUBLICATION_ID=your_publication_id_here
+```
+
+**Security Notes:**
+- `NEXT_PUBLIC_*` variables are exposed to the browser
+- `SUPABASE_SERVICE_ROLE_KEY` is server-side only and should never be exposed
+- Always use environment variables for sensitive data
+- The `vercel.json` file references these variables with `@` prefix
+
+### Custom Domain Setup
+
+To use a custom domain with your Vercel deployment:
+
+1. Go to your Vercel project dashboard
+2. Click on "Settings" → "Domains"
+3. Add your custom domain (e.g., `thread-spark.vercel.app` or your own domain)
+4. Follow Vercel's DNS configuration instructions
+5. Wait for DNS propagation (usually a few minutes)
+
+### Continuous Deployment
+
+Once connected to Vercel:
+- **Production**: Every push to `main` branch deploys to production
+- **Preview**: Pull requests create automatic preview deployments
+- **Rollback**: Easily rollback to previous deployments in Vercel dashboard
+
+### Deployment Verification
+
+After deploying, verify your deployment:
+
+1. **Check the deployment URL** (e.g., `https://thread-spark.vercel.app`)
+2. **Test the landing page** loads correctly
+3. **Test the waitlist form** with a test email
+4. **Verify Supabase connection** - check if submissions appear in your database
+5. **Check browser console** for any errors
+6. **Test on mobile devices** for responsive design
+
+### Troubleshooting Deployment
+
+**Build fails:**
+- Check build logs in Vercel dashboard
+- Ensure all dependencies are in `package.json`
+- Test build locally: `npm run build`
+
+**Environment variables not working:**
+- Verify variable names match exactly (case-sensitive)
+- Redeploy after adding/changing variables
+- Check variable scope (Production/Preview/Development)
+
+**Supabase connection issues:**
+- Verify `NEXT_PUBLIC_SUPABASE_URL` is correct
+- Ensure `SUPABASE_SERVICE_ROLE_KEY` is set
+- Check Supabase project status
+- Verify RLS policies allow operations
+
+### Alternative Deployment Platforms
+
+While optimized for Vercel, Thread_Spark works on any platform supporting Next.js 14:
+
+**Netlify:**
+```bash
+npm run build
+# Deploy the .next folder
+```
+
+**Railway:**
+- Connect GitHub repository
+- Set environment variables
+- Railway auto-detects Next.js
+
+**Self-Hosted:**
+```bash
+npm run build
+npm run start
+# Runs on port 3000 by default
+```
+
 ## Contributing
 
 Contributions are welcome! Please feel free to submit a Pull Request.
