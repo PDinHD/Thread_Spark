@@ -65,6 +65,38 @@ BEEHIIV_PUBLICATION_ID=your_publication_id
 
 ### 🚀 Deployment
 
+#### Quick Deploy to Vercel
+
+The fastest way to deploy Thread_Spark:
+
+1. **Using Vercel CLI:**
+   ```bash
+   npm i -g vercel
+   vercel
+   ```
+
+2. **Or click the Deploy button** in the README.md
+
+3. **Configure Environment Variables** in Vercel Dashboard:
+   - Go to Settings → Environment Variables
+   - Add `NEXT_PUBLIC_SUPABASE_URL`
+   - Add `SUPABASE_SERVICE_ROLE_KEY`
+   - Add optional Beehiiv variables
+
+4. **Your app will be live** at `https://your-project.vercel.app`
+
+#### Before Deploying
+
+Ensure you've completed:
+- ✅ Supabase project is set up
+- ✅ Database schema from `supabase-setup.sql` is applied
+- ✅ Test locally: `npm run build && npm run start`
+- ✅ All environment variables are ready
+
+For detailed deployment instructions, see [SETUP.md](SETUP.md#deployment).
+
+### 🚀 Deployment
+
 When ready to deploy:
 
 ```bash
