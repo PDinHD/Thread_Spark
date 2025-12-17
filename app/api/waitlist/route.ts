@@ -6,17 +6,28 @@ export async function POST(req: Request) {
     const { email, source } = await req.json();
     if (!email) return NextResponse.json({ ok: false, error: "Email required" }, { status: 400 });
 
-    // Server-side Supabase client (SERVICE ROLE key stays on server)
-    const supabase = createClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.SUPABASE_SERVICE_ROLE_KEY!
-    );
+    // Validate email format
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      return NextResponse.json({ ok: false, error: "Invalid email format" }, { status: 400 });
+    }
 
-    const { error } = await supabase
-      .from("waitlist")
-      .insert({ email, source: source ?? "landing" });
+    // Try Supabase if configured, otherwise use fallback
+    if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY) {
+      const supabase = createClient(
+        process.env.NEXT_PUBLIC_SUPABASE_URL,
+        process.env.SUPABASE_SERVICE_ROLE_KEY
+      );
 
-    if (error) return NextResponse.json({ ok: false, error: error.message }, { status: 400 });
+      const { error } = await supabase
+        .from("waitlist")
+        .insert({ email, source: source ?? "landing" });
+
+      if (error) return NextResponse.json({ ok: false, error: error.message }, { status: 400 });
+    } else {
+      // Fallback: Log to console for now (in production you'd want proper storage)
+      console.log(`[WAITLIST] Email: ${email}, Source: ${source ?? "landing"}, Time: ${new Date().toISOString()}`);
+    }
 
     // Optional Beehiiv
     if (process.env.BEEHIIV_API_KEY && process.env.BEEHIIV_PUBLICATION_ID) {
